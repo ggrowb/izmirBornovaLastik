@@ -1,0 +1,220 @@
+---
+import { BUSINESS } from '../data/business';
+
+const MANIFESTO_WORDS = [
+  'GECE',
+  'YARISI',
+  'YOLDA',
+  'KALDIĞINIZDA,',
+  'SERVİS',
+  'SİZE',
+  'GELİR.',
+];
+---
+
+<!-- Set Piece 4: Kinetic Typography Manifesto + Stamped Workshop Dispatch-Ticket Proof (Real Google Review) -->
+<section class="manifesto tex-asphalt" id="manifesto-section" aria-label="Müşteri Deneyimi ve Yaklaşımımız">
+  <div class="container manifesto__grid">
+    <div class="manifesto__left">
+      <span class="mono-tag manifesto__eyebrow">BORNOVA MERKEZLİ • 7/24 KESİNTİSİZ</span>
+      <p class="manifesto__statement" id="manifesto-text">
+        {
+          MANIFESTO_WORDS.map((word) => (
+            <span class="manifesto__word">{word}{' '}</span>
+          ))
+        }
+      </p>
+      <p class="manifesto__copy">{BUSINESS.aboutShort}</p>
+    </div>
+
+    <aside class="dispatch-card" aria-label="Gerçek Google Müşteri Yorumu">
+      <div class="dispatch-card__header">
+        <span class="ev-badge ev-badge--amber dispatch-card__badge">
+          {BUSINESS.rating} ★ GOOGLE PUANI
+        </span>
+        <span class="mono-tag dispatch-card__count">{BUSINESS.reviewCount} YORUM</span>
+      </div>
+
+      <blockquote class="dispatch-card__quote">
+        “{BUSINESS.featuredReview.text}”
+      </blockquote>
+
+      <div class="dispatch-card__meta">
+        <span class="dispatch-card__author">{BUSINESS.featuredReview.author}</span>
+        <span class="mono-tag dispatch-card__stars" aria-label="5 üzerinden 5 yıldız">★★★★★</span>
+      </div>
+
+      <div class="dispatch-card__reply">
+        <span class="mono-tag dispatch-card__reply-tag">İŞLETME YANITI</span>
+        <p>“{BUSINESS.featuredReview.ownerReply}”</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .manifesto {
+    position: relative;
+    background-color: var(--mood-night);
+    color: var(--ink-light);
+    padding: 96px 0;
+    border-bottom: 1px solid var(--line-dark);
+    overflow: hidden;
+  }
+
+  .manifesto__grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+  }
+
+  .manifesto__eyebrow {
+    display: block;
+    color: var(--accent-amber);
+    margin-bottom: 18px;
+  }
+
+  .manifesto__statement {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 5.8vw, 5.4rem);
+    font-weight: 900;
+    line-height: 0.96;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+
+  .manifesto__word {
+    display: inline-block;
+    margin-right: 0.16em;
+  }
+
+  .manifesto__copy {
+    margin-top: 24px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ink-light-muted);
+    max-width: 560px;
+  }
+
+  /* Tactile Stamped Dispatch-Ticket Proof Card */
+  .dispatch-card {
+    padding: 32px 28px;
+    background-color: var(--mood-chalk);
+    color: var(--ink-dark);
+    border: 2px solid #ffffff;
+    border-radius: var(--radius-sm);
+    transform: rotate(-1deg);
+    transition: transform var(--t-quick) var(--ease-mech);
+  }
+
+  .dispatch-card:hover {
+    transform: rotate(0deg);
+  }
+
+  .dispatch-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--ink-muted);
+  }
+
+  .dispatch-card__badge {
+    --badge-notch-bg: var(--mood-chalk);
+  }
+
+  .dispatch-card__count {
+    color: var(--ink-muted);
+  }
+
+  .dispatch-card__quote {
+    margin: 22px 0 18px;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--ink-dark);
+  }
+
+  .dispatch-card__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line-light);
+  }
+
+  .dispatch-card__author {
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .dispatch-card__stars {
+    color: var(--accent-amber-deep);
+    letter-spacing: 2px;
+  }
+
+  .dispatch-card__reply {
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--ink-body);
+  }
+
+  .dispatch-card__reply-tag {
+    display: block;
+    color: var(--accent-sage);
+    margin-bottom: 6px;
+  }
+
+  @media (max-width: 960px) {
+    .manifesto {
+      padding: 68px 0;
+    }
+
+    .manifesto__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .dispatch-card {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const mm = gsap.matchMedia();
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const words = document.querySelectorAll<HTMLElement>('.manifesto__word');
+    const container = document.getElementById('manifesto-section');
+    if (!container || words.length === 0) return;
+
+    gsap.fromTo(
+      words,
+      { opacity: 0.22 },
+      {
+        opacity: 1,
+        stagger: 0.12,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: container,
+          start: 'top 78%',
+          end: 'center 48%',
+          scrub: true,
+        },
+      }
+    );
+  });
+</script>

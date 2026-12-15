@@ -3,28 +3,28 @@ import { BUSINESS, SHOWCASE_SERVICES } from '../data/business';
 import { withBase } from '../utils/paths';
 ---
 
-<!-- Section B: Detailed Services Showcase "Hizmetlerimiz"
-     Exact 724mobillastikhizmeti.com.tr layout: centered H2 + 3 stacked 50/50 split cards
-     (Card 1: Photo Left / Text Right; Card 2 & 3: Text Left / Photo Right; Mobile: Photo Top).
-     Styled in Evanlite flat crisp-border monochrome aesthetic + diagonal-notched badges. -->
-<section id="hizmetlerimiz" class="showcase">
+<!-- Set Piece 3: Sticky Stacking Spec-Sheet Cards (Mood 2: Industrial Workshop Chalk #F2F1EC) -->
+<section id="hizmetlerimiz" class="showcase tex-chalk-grid">
   <div class="container">
     <div class="showcase__header">
-      <span class="eyebrow">İZMİR GENELİ 7/24 MOBİL SERVİS</span>
+      <span class="eyebrow">TEKNİK SERVİS KATALOĞU • 7/24</span>
       <h2 class="showcase__heading">HİZMETLERİMİZ</h2>
     </div>
 
-    <div class="showcase__list">
+    <div class="showcase__stack">
       {
         SHOWCASE_SERVICES.map((service, index) => {
           const isImageRightDesktop = index >= 1;
           return (
-            <article class:list={['showcase-card', { 'showcase-card--reverse': isImageRightDesktop }]}>
-              <div class="showcase-card__media">
+            <article
+              class:list={['spec-card', { 'spec-card--reverse': isImageRightDesktop }]}
+              style={`--card-index: ${index};`}
+            >
+              <div class="spec-card__media">
                 <span
                   class:list={[
                     'ev-badge',
-                    'showcase-card__badge',
+                    'spec-card__badge',
                     { 'ev-badge--brand': service.badgeVariant === 'brand' },
                   ]}
                 >
@@ -34,26 +34,30 @@ import { withBase } from '../utils/paths';
                   src={withBase(service.image)}
                   alt={service.title}
                   loading="lazy"
+                  decoding="async"
                   width="700"
                   height="438"
                 />
               </div>
 
-              <div class="showcase-card__body">
-                <span class="eyebrow">0{index + 1} / MOBİL ÇÖZÜM</span>
-                <h3 class="showcase-card__title">{service.title}</h3>
-                <p class="showcase-card__summary">{service.summary}</p>
-                <ul class="showcase-card__bullets">
+              <div class="spec-card__body">
+                <div class="spec-card__top">
+                  <span class="mono-tag spec-card__num">SPEC 0{index + 1}</span>
+                  <span class="mono-tag spec-card__loc">İZMİR GENELİ</span>
+                </div>
+                <h3 class="spec-card__title">{service.title}</h3>
+                <p class="spec-card__summary">{service.summary}</p>
+                <ul class="spec-card__bullets">
                   {service.highlights.slice(0, 3).map((item) => (
                     <li>{item}</li>
                   ))}
                 </ul>
-                <div class="showcase-card__actions">
+                <div class="spec-card__actions">
                   <a href={BUSINESS.phoneHref} class="btn btn--dark">
                     {BUSINESS.phoneDisplay}
                   </a>
                   <a href={withBase(`/hizmetler/${service.slug}`)} class="btn btn--outline-dark">
-                    DETAYLAR
+                    DETAYLAR →
                   </a>
                 </div>
               </div>
@@ -67,155 +71,179 @@ import { withBase } from '../utils/paths';
 
 <style>
   .showcase {
-    background-color: var(--color-bg-subtle);
-    padding: 88px 0 96px;
+    background-color: var(--mood-chalk);
+    color: var(--ink-dark);
+    padding: 96px 0 112px;
+    border-top: 2px solid var(--ink-dark);
+    border-bottom: 2px solid var(--ink-dark);
   }
 
   .showcase__header {
-    text-align: center;
-    margin-bottom: 60px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 52px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line-light-strong);
   }
 
   .showcase__heading {
-    margin-top: 10px;
-    font-size: clamp(28px, 3.2vw, 42px);
-    font-weight: 800;
-    letter-spacing: -1.1px;
-    color: var(--color-text);
+    font-size: clamp(3rem, 6.2vw, 5.8rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: var(--ink-dark);
   }
 
-  .showcase__list {
+  .showcase__stack {
     display: flex;
     flex-direction: column;
-    gap: 72px;
+    gap: 44px;
   }
 
-  .showcase-card {
+  .spec-card {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: stretch;
-    background-color: var(--color-bg);
-    border: 1px solid var(--color-border);
+    background-color: var(--mood-chalk-card);
+    border: 1px solid var(--ink-dark);
     border-radius: var(--radius-sm);
     overflow: hidden;
   }
 
-  .showcase-card__media {
+  /* Sticky stacking effect on desktop */
+  @media (min-width: 961px) {
+    .spec-card {
+      position: sticky;
+      top: calc(88px + var(--card-index) * 26px);
+      box-shadow: 0 -14px 36px rgba(0, 0, 0, 0.08);
+    }
+
+    .spec-card--reverse .spec-card__media {
+      order: 2;
+    }
+
+    .spec-card--reverse .spec-card__body {
+      order: 1;
+    }
+  }
+
+  .spec-card__media {
     position: relative;
-    background-color: var(--color-bg-dark);
-    min-height: 360px;
+    background-color: #0a0a0a;
+    min-height: 390px;
     overflow: hidden;
   }
 
-  .showcase-card__media img {
+  .spec-card__media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.6s var(--ease-evanlite);
+    transition: transform 0.6s var(--ease-mech);
   }
 
-  .showcase-card:hover .showcase-card__media img {
-    transform: scale(1.03);
+  .spec-card:hover .spec-card__media img {
+    transform: scale(1.04);
   }
 
-  .showcase-card__badge {
+  .spec-card__badge {
     position: absolute;
     top: 20px;
     left: 0;
     z-index: 2;
-    --badge-notch-bg: rgba(0, 0, 0, 0.55);
+    --badge-notch-bg: rgba(5, 5, 5, 0.7);
   }
 
-  .showcase-card__body {
+  .spec-card__body {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: clamp(32px, 4.5vw, 56px);
+    padding: clamp(28px, 4vw, 52px);
   }
 
-  .showcase-card__title {
-    margin-top: 10px;
-    font-size: clamp(22px, 2.2vw, 30px);
-    font-weight: 800;
-    letter-spacing: -0.7px;
-    color: var(--color-text);
+  .spec-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--line-light);
   }
 
-  .showcase-card__summary {
-    margin-top: 16px;
-    font-size: 16px;
+  .spec-card__num {
+    color: var(--accent-amber-deep);
+  }
+
+  .spec-card__loc {
+    color: var(--ink-muted);
+  }
+
+  .spec-card__title {
+    font-size: clamp(2rem, 3.2vw, 3rem);
+    font-weight: 900;
+    letter-spacing: -0.015em;
+    color: var(--ink-dark);
+  }
+
+  .spec-card__summary {
+    margin-top: 14px;
+    font-size: 15.5px;
     line-height: 1.65;
-    color: var(--color-text-body);
+    color: var(--ink-body);
   }
 
-  .showcase-card__bullets {
+  .spec-card__bullets {
     margin-top: 18px;
     display: flex;
     flex-direction: column;
     gap: 8px;
     padding-top: 16px;
-    border-top: 1px solid var(--color-border-light);
+    border-top: 1px solid var(--line-light);
   }
 
-  .showcase-card__bullets li {
+  .spec-card__bullets li {
     position: relative;
     padding-left: 16px;
-    font-size: 14.5px;
-    color: var(--color-text-muted);
+    font-size: 14px;
+    color: var(--ink-muted);
   }
 
-  .showcase-card__bullets li::before {
+  .spec-card__bullets li::before {
     content: '';
     position: absolute;
     left: 0;
     top: 9px;
-    width: 6px;
+    width: 7px;
     height: 2px;
-    background-color: var(--color-accent-sage);
+    background-color: var(--accent-amber);
   }
 
-  .showcase-card__actions {
-    margin-top: 28px;
+  .spec-card__actions {
+    margin-top: 26px;
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
   }
 
-  /* Card 2 & 3 on Desktop: Text Left, Photo Right (exact 724mobillastikhizmeti pattern) */
-  @media (min-width: 901px) {
-    .showcase-card--reverse .showcase-card__media {
-      order: 2;
-    }
-
-    .showcase-card--reverse .showcase-card__body {
-      order: 1;
-    }
-  }
-
-  /* Mobile: Photo always stacks above Text */
-  @media (max-width: 900px) {
+  @media (max-width: 960px) {
     .showcase {
       padding: 64px 0 72px;
     }
 
-    .showcase__header {
-      margin-bottom: 40px;
+    .showcase__stack {
+      gap: 28px;
     }
 
-    .showcase__list {
-      gap: 36px;
-    }
-
-    .showcase-card {
+    .spec-card {
       grid-template-columns: 1fr;
     }
 
-    .showcase-card__media {
-      min-height: 240px;
+    .spec-card__media {
+      min-height: 230px;
       aspect-ratio: 16 / 10;
     }
 
-    .showcase-card__actions .btn {
+    .spec-card__actions .btn {
       flex: 1 1 auto;
     }
   }

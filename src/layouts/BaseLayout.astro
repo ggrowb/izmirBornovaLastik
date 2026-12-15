@@ -10,12 +10,14 @@ interface Props {
   title?: string;
   description?: string;
   transparentHeader?: boolean;
+  preloadHero?: boolean;
 }
 
 const {
   title = `${BUSINESS.name} — 7/24 Mobil Lastik Yol Yardım | Bornova, İzmir`,
   description = BUSINESS.aboutShort,
   transparentHeader = false,
+  preloadHero = false,
 } = Astro.props;
 
 const jsonLd = {
@@ -76,17 +78,33 @@ const jsonLd = {
     <meta property="og:locale" content="tr_TR" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL(withBase('/images/og-canva-banner.jpg'), Astro.site).toString()} />
+    <meta
+      property="og:image"
+      content={new URL(withBase('/images/og-canva-banner.jpg'), Astro.site).toString()}
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={new URL(withBase('/images/og-canva-banner.jpg'), Astro.site).toString()} />
-    <meta name="theme-color" content="#000000" />
+    <meta
+      name="twitter:image"
+      content={new URL(withBase('/images/og-canva-banner.jpg'), Astro.site).toString()}
+    />
+    <meta name="theme-color" content="#050505" />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    {
+      preloadHero && (
+        <link
+          rel="preload"
+          as="image"
+          href={withBase('/images/hero-mobile-service.webp')}
+          fetchpriority="high"
+        />
+      )
+    }
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Roboto:ital,wght@0,400;0,700;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
@@ -98,5 +116,9 @@ const jsonLd = {
     </main>
     <Footer />
     <FloatingActions />
+    <script>
+      import { initSmoothScroll } from '../scripts/smooth-scroll';
+      initSmoothScroll();
+    </script>
   </body>
 </html>

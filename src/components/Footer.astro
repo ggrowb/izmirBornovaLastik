@@ -3,13 +3,10 @@ import { BUSINESS } from '../data/business';
 import { withBase } from '../utils/paths';
 ---
 
-<div class="pre-footer-spacer" aria-hidden="true"></div>
-
 <footer id="footer" class="site-footer">
   <div class="site-footer__main">
     <div class="container">
       <div class="site-footer__grid">
-        <!-- Column 1: HAKKIMIZDA (exact 724mobillastikhizmeti 3-column footer structure) -->
         <div class="site-footer__col">
           <h3 class="site-footer__heading">HAKKIMIZDA</h3>
           <div class="site-footer__divider" aria-hidden="true"></div>
@@ -17,7 +14,6 @@ import { withBase } from '../utils/paths';
           <p class="site-footer__text">{BUSINESS.aboutExtended}</p>
         </div>
 
-        <!-- Column 2: MENÜ -->
         <div class="site-footer__col">
           <h3 class="site-footer__heading">MENÜ</h3>
           <div class="site-footer__divider" aria-hidden="true"></div>
@@ -29,7 +25,6 @@ import { withBase } from '../utils/paths';
           </ul>
         </div>
 
-        <!-- Column 3: İLETİŞİM -->
         <div class="site-footer__col">
           <h3 class="site-footer__heading">İLETİŞİM</h3>
           <div class="site-footer__divider" aria-hidden="true"></div>
@@ -59,14 +54,13 @@ import { withBase } from '../utils/paths';
     </div>
   </div>
 
-  <!-- Evanlite Signature Oversized Full-Width Footer Wordmark -->
+  <!-- Set Piece 5B: Oversized Architectural Footer Wordmark -->
   <div class="site-footer__wordmark-wrap" aria-hidden="true">
     <div class="container">
-      <div class="site-footer__wordmark">{BUSINESS.wordmark}</div>
+      <div class="site-footer__wordmark" id="footer-wordmark">{BUSINESS.wordmark}</div>
     </div>
   </div>
 
-  <!-- Bottom Copyright Bar -->
   <div class="site-footer__bottom">
     <div class="container site-footer__bottom-inner">
       <p class="site-footer__copy">
@@ -81,27 +75,14 @@ import { withBase } from '../utils/paths';
 </footer>
 
 <style>
-  /* Mirrors 724mobillastikhizmeti pre-footer breathing space, styled cleanly */
-  .pre-footer-spacer {
-    height: 72px;
-    background-color: var(--color-bg);
-  }
-
-  @media (max-width: 767px) {
-    .pre-footer-spacer {
-      height: 40px;
-    }
-  }
-
-  /* Pure black Evanlite footer */
   .site-footer {
-    background-color: var(--color-bg-dark);
-    color: var(--color-text-inverse);
-    border-top: 1px solid var(--color-border-dark);
+    background-color: var(--mood-finale);
+    color: var(--ink-light);
+    border-top: 1px solid var(--line-dark);
   }
 
   .site-footer__main {
-    padding: 72px 0 56px;
+    padding: 72px 0 52px;
   }
 
   .site-footer__grid {
@@ -113,34 +94,34 @@ import { withBase } from '../utils/paths';
   @media (max-width: 900px) {
     .site-footer__grid {
       grid-template-columns: 1fr;
-      gap: 40px;
+      gap: 36px;
     }
 
     .site-footer__main {
-      padding: 56px 0 40px;
+      padding: 52px 0 36px;
     }
   }
 
   .site-footer__heading {
-    font-family: var(--font-heading);
-    font-size: 14px;
-    font-weight: 800;
-    letter-spacing: 1.4px;
-    color: var(--color-text-inverse);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--ink-light);
     text-transform: uppercase;
   }
 
   .site-footer__divider {
-    width: 32px;
+    width: 36px;
     height: 2px;
-    background-color: var(--color-accent-sage);
+    background-color: var(--accent-amber);
     margin: 14px 0 22px;
   }
 
   .site-footer__text {
     font-size: 14.5px;
     line-height: 1.7;
-    color: var(--color-text-inverse-muted);
+    color: var(--ink-light-muted);
     margin-bottom: 14px;
   }
 
@@ -149,7 +130,7 @@ import { withBase } from '../utils/paths';
   }
 
   .site-footer__menu li {
-    border-bottom: 1px solid var(--color-border-dark);
+    border-bottom: 1px solid var(--line-dark);
   }
 
   .site-footer__menu li:last-child {
@@ -161,17 +142,17 @@ import { withBase } from '../utils/paths';
     padding: 11px 0;
     font-family: var(--font-heading);
     font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 1px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--color-text-inverse);
+    color: var(--ink-light);
     transition:
-      color var(--transition-fast),
-      padding-left var(--transition-fast);
+      color var(--t-quick) var(--ease-mech),
+      padding-left var(--t-quick) var(--ease-mech);
   }
 
   .site-footer__menu a:hover {
-    color: var(--color-accent-sage);
+    color: var(--accent-amber);
     padding-left: 6px;
   }
 
@@ -180,7 +161,7 @@ import { withBase } from '../utils/paths';
     flex-direction: column;
     gap: 16px;
     font-size: 14.5px;
-    color: var(--color-text-inverse-muted);
+    color: var(--ink-light-muted);
   }
 
   .site-footer__contact li {
@@ -190,51 +171,48 @@ import { withBase } from '../utils/paths';
   }
 
   .site-footer__label {
-    font-family: var(--font-heading);
-    font-size: 11px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
     font-weight: 700;
-    letter-spacing: 1.2px;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--color-text-inverse);
+    color: var(--ink-light);
   }
 
   .site-footer__phone {
-    font-family: var(--font-heading);
-    font-size: 18px;
-    font-weight: 800;
-    letter-spacing: 0.4px;
-    color: var(--color-text-inverse);
-    transition: color var(--transition-fast);
+    font-family: var(--font-mono);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent-amber);
+    transition: color var(--t-quick) var(--ease-mech);
   }
 
   .site-footer__phone:hover,
   .site-footer__link:hover {
-    color: var(--color-accent-sage);
+    color: #ffffff;
   }
 
-  /* Oversized Evanlite wordmark */
   .site-footer__wordmark-wrap {
-    border-top: 1px solid var(--color-border-dark);
-    padding: 28px 0 18px;
+    border-top: 1px solid var(--line-dark);
+    padding: 20px 0 12px;
     overflow: hidden;
   }
 
   .site-footer__wordmark {
-    font-family: var(--font-heading);
-    font-weight: 800;
-    font-size: clamp(38px, 9.6vw, 136px);
-    line-height: 0.92;
-    letter-spacing: -0.03em;
-    color: var(--color-text-inverse);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(3.4rem, 15.2vw, 14rem);
+    line-height: 0.86;
+    letter-spacing: -0.02em;
+    color: #ffffff;
     text-transform: uppercase;
     user-select: none;
     white-space: nowrap;
   }
 
-  /* Copyright bar */
   .site-footer__bottom {
-    border-top: 1px solid var(--color-border-dark);
-    padding: 22px 0 34px;
+    border-top: 1px solid var(--line-dark);
+    padding: 20px 0 32px;
   }
 
   .site-footer__bottom-inner {
@@ -243,10 +221,10 @@ import { withBase } from '../utils/paths';
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding-inline: 84px;
+    padding-inline: 150px;
   }
 
-  @media (max-width: 767px) {
+  @media (max-width: 960px) {
     .site-footer__bottom-inner {
       padding-inline: var(--container-pad);
     }
@@ -254,23 +232,22 @@ import { withBase } from '../utils/paths';
 
   .site-footer__copy {
     font-size: 13px;
-    color: var(--color-text-inverse-muted);
+    color: var(--ink-light-muted);
   }
 
   .site-footer__rating {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-family: var(--font-heading);
+    font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.8px;
+    font-weight: 700;
     text-transform: uppercase;
-    color: var(--color-text-inverse);
+    color: var(--ink-light);
   }
 
   .site-footer__stars {
-    color: var(--color-accent-sage);
+    color: var(--accent-amber);
     letter-spacing: 2px;
   }
 </style>

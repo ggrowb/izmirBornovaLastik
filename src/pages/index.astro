@@ -1,14 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroCarousel from '../components/HeroCarousel.astro';
+import HighwayTicker from '../components/HighwayTicker.astro';
 import QuickServicesStrip from '../components/QuickServicesStrip.astro';
 import ServicesShowcase from '../components/ServicesShowcase.astro';
+import ManifestoProof from '../components/ManifestoProof.astro';
 import ParallaxCtaBanner from '../components/ParallaxCtaBanner.astro';
 ---
 
-<BaseLayout transparentHeader={true}>
+<BaseLayout transparentHeader={true} preloadHero={true}>
   <HeroCarousel />
+  <HighwayTicker />
   <QuickServicesStrip />
   <ServicesShowcase />
+  <ManifestoProof />
   <ParallaxCtaBanner />
 </BaseLayout>

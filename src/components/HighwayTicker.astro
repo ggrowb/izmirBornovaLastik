@@ -1,0 +1,139 @@
+---
+import { BUSINESS } from '../data/business';
+
+const DISTRICT_ITEMS = [...BUSINESS.districts, ...BUSINESS.districts];
+const CAPABILITY_ITEMS = [
+  'BİNEK ARAÇ',
+  'SUV & 4X4',
+  'HAFİF TİCARİ',
+  'KAMYON',
+  'TIR & DORSE',
+  'YERİNDE DEĞİŞİM',
+  'LASTİK TAMİRİ & YAMA',
+  'SÖKME & TAKMA',
+  '7/24 AÇIK',
+];
+const CAPABILITY_LOOP = [...CAPABILITY_ITEMS, ...CAPABILITY_ITEMS];
+---
+
+<!-- Set Piece 1: Counter-Rotating Highway Proof Ticker -->
+<section class="ticker-wall" aria-label="Hizmet Bölgeleri ve Araç Tipleri">
+  <div class="ticker ticker--dark">
+    <div class="ticker__track ticker__track--left">
+      {
+        DISTRICT_ITEMS.map((item) => (
+          <span class="ticker__item">
+            <span class="ticker__dot" aria-hidden="true">■</span>
+            {item}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="ticker ticker--amber">
+    <div class="ticker__track ticker__track--right">
+      {
+        CAPABILITY_LOOP.map((item) => (
+          <span class="ticker__item">
+            <span class="ticker__slash" aria-hidden="true">//</span>
+            {item}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .ticker-wall {
+    background-color: var(--mood-night);
+    border-top: 1px solid var(--line-dark);
+    border-bottom: 1px solid var(--line-dark);
+    overflow: hidden;
+  }
+
+  .ticker {
+    display: flex;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  .ticker--dark {
+    background-color: #0b0b0b;
+    color: #ffffff;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--line-dark);
+  }
+
+  .ticker--amber {
+    background-color: var(--accent-amber);
+    color: #050505;
+    padding: 13px 0;
+  }
+
+  .ticker__track {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 32px;
+    padding-right: 32px;
+    width: max-content;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ticker__track--left {
+      animation: marquee-left 34s linear infinite;
+    }
+
+    .ticker__track--right {
+      animation: marquee-right 28s linear infinite;
+    }
+
+    .ticker:hover .ticker__track {
+      animation-play-state: paused;
+    }
+  }
+
+  @keyframes marquee-left {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @keyframes marquee-right {
+    from {
+      transform: translate3d(-50%, 0, 0);
+    }
+    to {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .ticker__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--font-display);
+    font-size: clamp(22px, 2.5vw, 30px);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .ticker__dot {
+    font-size: 9px;
+    color: var(--accent-amber);
+  }
+
+  .ticker__slash {
+    font-family: var(--font-mono);
+    font-size: 16px;
+    font-weight: 700;
+    opacity: 0.55;
+  }
+</style>

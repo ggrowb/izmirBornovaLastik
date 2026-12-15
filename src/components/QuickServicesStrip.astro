@@ -1,77 +1,49 @@
 ---
 import { BUSINESS, SERVICES } from '../data/business';
 import { withBase } from '../utils/paths';
+
+const STORY_STEPS = [
+  {
+    num: '01',
+    tag: 'KONUM PAYLAŞIMI',
+    title: 'ARAYIN VEYA WHATSAPP’TAN KONUM ATIN',
+    body: 'Gece yarısı ya da gün ortasında, 0530 025 67 37 hattından bize ulaşın veya WhatsApp üzerinden bulunduğunuz konumu paylaşın.',
+    image: '/images/hero-mobile-service.webp',
+  },
+  {
+    num: '02',
+    tag: 'MOBİL EKİP ÇIKIŞI',
+    title: 'BORNOVA MERKEZDEN HIZLI YÖNLENDİRME',
+    body: 'Binek araç, kamyon veya tır tipinize uygun tam donanımlı mobil lastik yol yardım aracımız bulunduğunuz noktaya hareket eder.',
+    image: '/images/service-truck-tire.webp',
+  },
+  {
+    num: '03',
+    tag: 'YERİNDE MÜDAHALE',
+    title: 'SÖKME, TAKMA, TAMİR VEYA DEĞİŞİM',
+    body: 'Çekici çağırmadan bulunduğunuz yerde lastik tamiri, yama, stepne değişimi veya yeni lastik montajını profesyonel ekipmanla tamamlarız.',
+    image: '/images/service-tire-change.webp',
+  },
+  {
+    num: '04',
+    tag: 'GÜVENLİ DÖNÜŞ',
+    title: 'KONTROL EDİP SİZİ YOLA UĞURLARIZ',
+    body: 'Hava basıncı, kaçak ve bijon kontrolü yapıldıktan sonra aracınızla İzmir yollarına güvenle devam edersiniz.',
+    image: '/images/service-tire-repair.webp',
+  },
+];
 ---
 
-<!-- Canva-inspired high-contrast architectural info strip (KONUM | TELEFON) -->
-<section class="info-bar" aria-label="Konum ve Acil Telefon">
-  <div class="container info-bar__grid">
-    <div class="info-bar__item">
-      <span class="info-bar__label">KONUM</span>
-      <p class="info-bar__value">Bornova / İzmir — Tüm İlçelere 7/24</p>
-    </div>
-    <div class="info-bar__divider" aria-hidden="true"></div>
-    <div class="info-bar__item">
-      <span class="info-bar__label">ACİL TELEFON</span>
-      <a href={BUSINESS.phoneHref} class="info-bar__value info-bar__value--link">
-        {BUSINESS.phoneDisplay}
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- Section A: 5-Item Service Quick-Link Icon Strip (exact 724mobillastikhizmeti 5-column layout,
-     styled in Evanlite monochrome flat card aesthetic) -->
-<section class="quick-strip" aria-label="Hızlı Hizmet Erişimi">
+<!-- Quick 5-Service Index Rail -->
+<section class="quick-rail" aria-label="Hızlı Hizmet Erişimi">
   <div class="container">
-    <div class="quick-strip__grid">
+    <div class="quick-rail__grid">
       {
-        SERVICES.map((service) => (
-          <a href={withBase(`/hizmetler/${service.slug}`)} class="quick-card">
-            <div class="quick-card__icon" aria-hidden="true">
-              {service.icon === 'roadside' && (
-                <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <circle cx="24" cy="24" r="18" />
-                  <circle cx="24" cy="24" r="7" />
-                  <circle cx="24" cy="24" r="2" fill="currentColor" />
-                  <line x1="24" y1="6" x2="24" y2="17" />
-                  <line x1="24" y1="31" x2="24" y2="42" />
-                  <line x1="6" y1="24" x2="17" y2="24" />
-                  <line x1="31" y1="24" x2="42" y2="24" />
-                </svg>
-              )}
-              {service.icon === 'change' && (
-                <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <path d="M36 16A14 14 0 0 0 12.2 14" />
-                  <polyline points="12 8 12 15 19 15" />
-                  <path d="M12 32A14 14 0 0 0 35.8 34" />
-                  <polyline points="36 40 36 33 29 33" />
-                  <circle cx="24" cy="24" r="5" />
-                </svg>
-              )}
-              {service.icon === 'repair' && (
-                <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <path d="M30.5 10.5a8.5 8.5 0 0 0-9.9 11.4L10 32.5 15.5 38l10.6-10.6a8.5 8.5 0 0 0 11.4-9.9l-5 5-4.5-4.5 5-5z" />
-                </svg>
-              )}
-              {service.icon === 'mount' && (
-                <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <rect x="8" y="34" width="32" height="4" />
-                  <path d="M14 34L24 14l10 20" />
-                  <line x1="18" y1="26" x2="30" y2="26" />
-                  <circle cx="24" cy="12" r="3" />
-                </svg>
-              )}
-              {service.icon === 'truck' && (
-                <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <rect x="6" y="13" width="23" height="17" />
-                  <path d="M29 19h8l5 6v5H29V19z" />
-                  <circle cx="15" cy="34" r="4" />
-                  <circle cx="35" cy="34" r="4" />
-                </svg>
-              )}
-            </div>
-            <h3 class="quick-card__title">{service.shortTitle}</h3>
+        SERVICES.map((service, idx) => (
+          <a href={withBase(`/hizmetler/${service.slug}`)} class="quick-tile">
+            <span class="quick-tile__idx">0{idx + 1}</span>
+            <h3 class="quick-tile__title">{service.shortTitle}</h3>
+            <span class="quick-tile__arrow" aria-hidden="true">→</span>
           </a>
         ))
       }
@@ -79,151 +51,327 @@ import { withBase } from '../utils/paths';
   </div>
 </section>
 
+<!-- Set Piece 2: Pinned Scroll-Scrubbed "Gece Müdahale" Story Run -->
+<section class="story-run tex-asphalt" id="story-run" aria-label="7/24 Yol Yardım Süreci">
+  <div class="container story-run__container">
+    <div class="story-run__header">
+      <span class="mono-tag story-run__eyebrow">01 — 04 / NASIL ÇALIŞIYORUZ?</span>
+      <h2 class="story-run__heading">ÇEKİCİ BEKLEMEDEN YERİNDE ÇÖZÜM</h2>
+    </div>
+
+    <div class="story-run__grid">
+      <div class="story-run__steps">
+        {
+          STORY_STEPS.map((step, index) => (
+            <article
+              class:list={['story-step', { 'is-active': index === 0 }]}
+              data-story-step={index}
+            >
+              <div class="story-step__head">
+                <span class="story-step__num">{step.num}</span>
+                <span class="mono-tag story-step__tag">{step.tag}</span>
+              </div>
+              <h3 class="story-step__title">{step.title}</h3>
+              <p class="story-step__body">{step.body}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="story-run__visual">
+        <div class="story-stage">
+          {
+            STORY_STEPS.map((step, index) => (
+              <figure
+                class:list={['story-stage__frame', { 'is-active': index === 0 }]}
+                data-story-frame={index}
+              >
+                <img
+                  src={withBase(step.image)}
+                  alt={step.title}
+                  loading="lazy"
+                  decoding="async"
+                  width="760"
+                  height="506"
+                />
+                <figcaption class="story-stage__caption">
+                  <span class="mono-tag">{step.num} / {step.tag}</span>
+                  <a href={BUSINESS.phoneHref} class="mono-tag story-stage__tel">
+                    {BUSINESS.phoneDisplay}
+                  </a>
+                </figcaption>
+              </figure>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <style>
-  .info-bar {
-    background-color: var(--color-bg);
-    border-bottom: 1px solid var(--color-border-light);
-    padding: 26px 0;
+  .quick-rail {
+    background-color: #090909;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line-dark);
   }
 
-  .info-bar__grid {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: 32px;
-  }
-
-  .info-bar__divider {
-    width: 1px;
-    height: 44px;
-    background-color: var(--color-border-hr);
-  }
-
-  .info-bar__label {
-    display: block;
-    font-family: var(--font-heading);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
-    color: var(--color-accent-sage);
-    margin-bottom: 4px;
-  }
-
-  .info-bar__value {
-    font-family: var(--font-heading);
-    font-size: clamp(18px, 2vw, 24px);
-    font-weight: 800;
-    letter-spacing: -0.5px;
-    color: var(--color-text);
-  }
-
-  .info-bar__value--link:hover {
-    color: var(--color-accent-sage);
-  }
-
-  @media (max-width: 767px) {
-    .info-bar__grid {
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    .info-bar__divider {
-      width: 100%;
-      height: 1px;
-    }
-  }
-
-  .quick-strip {
-    background-color: var(--color-bg);
-    padding: 56px 0 64px;
-    border-bottom: 1px solid var(--color-border-light);
-  }
-
-  .quick-strip__grid {
+  .quick-rail__grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 16px;
+    gap: 10px;
   }
 
-  .quick-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 18px;
-    padding: 32px 18px 28px;
-    background-color: var(--color-bg);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
-    transition:
-      background-color var(--transition-fast),
-      border-color var(--transition-fast),
-      color var(--transition-fast);
-  }
-
-  .quick-card__icon {
-    width: 76px;
-    height: 76px;
+  .quick-tile {
     display: flex;
     align-items: center;
-    justify-content: center;
-    background-color: var(--color-bg-dark);
-    color: var(--color-text-inverse);
+    justify-content: space-between;
+    gap: 10px;
+    padding: 16px 16px;
+    background-color: #111111;
+    border: 1px solid var(--line-dark);
     border-radius: var(--radius-sm);
+    color: #ffffff;
     transition:
-      background-color var(--transition-fast),
-      color var(--transition-fast);
+      background-color var(--t-quick) var(--ease-mech),
+      color var(--t-quick) var(--ease-mech),
+      border-color var(--t-quick) var(--ease-mech);
   }
 
-  .quick-card__title {
+  .quick-tile__idx {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent-amber);
+  }
+
+  .quick-tile__title {
+    flex: 1;
     font-family: var(--font-heading);
-    font-size: 13px;
+    font-size: 11.5px;
     font-weight: 800;
-    line-height: 1.35;
-    letter-spacing: 0.4px;
-    text-transform: uppercase;
-    color: var(--color-text);
-    transition: color var(--transition-fast);
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+    color: inherit;
   }
 
-  .quick-card:hover {
-    background-color: var(--color-bg-dark);
-    border-color: var(--color-bg-dark);
+  .quick-tile__arrow {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--ink-light-muted);
   }
 
-  .quick-card:hover .quick-card__icon {
-    background-color: var(--color-accent-sage);
-    color: var(--color-text-inverse);
+  .quick-tile:hover {
+    background-color: var(--accent-amber);
+    border-color: var(--accent-amber);
+    color: #050505;
   }
 
-  .quick-card:hover .quick-card__title {
-    color: var(--color-text-inverse);
+  .quick-tile:hover .quick-tile__idx,
+  .quick-tile:hover .quick-tile__arrow {
+    color: #050505;
   }
 
-  @media (max-width: 1024px) {
-    .quick-strip__grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  /* Mobile: exact 2-column grid matching 724mobillastikhizmeti.com.tr */
-  @media (max-width: 640px) {
-    .quick-strip {
-      padding: 40px 0 48px;
-    }
-
-    .quick-strip__grid {
+  @media (max-width: 1080px) {
+    .quick-rail__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
     }
 
-    .quick-card:last-child {
+    .quick-tile:last-child {
       grid-column: 1 / -1;
     }
+  }
 
-    .quick-card {
-      padding: 24px 14px;
+  /* Pinned Story Run */
+  .story-run {
+    position: relative;
+    background-color: var(--mood-night);
+    color: var(--ink-light);
+    padding: 88px 0 96px;
+    overflow: clip;
+  }
+
+  .story-run__container {
+    position: relative;
+    z-index: 2;
+  }
+
+  .story-run__header {
+    margin-bottom: 40px;
+  }
+
+  .story-run__eyebrow {
+    color: var(--accent-amber);
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .story-run__heading {
+    font-size: clamp(2.4rem, 5vw, 4.6rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+
+  .story-run__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 40px;
+    align-items: start;
+  }
+
+  .story-run__steps {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .story-step {
+    padding: 20px 22px;
+    background-color: #0d0d0d;
+    border: 1px solid var(--line-dark);
+    border-left: 3px solid var(--line-dark);
+    border-radius: var(--radius-sm);
+    opacity: 0.74;
+    transition:
+      opacity var(--t-quick) var(--ease-mech),
+      border-color var(--t-quick) var(--ease-mech),
+      background-color var(--t-quick) var(--ease-mech);
+  }
+
+  .story-step.is-active {
+    opacity: 1;
+    background-color: #141414;
+    border-color: var(--line-dark-strong);
+    border-left-color: var(--accent-amber);
+  }
+
+  .story-step__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .story-step__num {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent-amber);
+  }
+
+  .story-step__tag {
+    color: var(--ink-light-muted);
+  }
+
+  .story-step__title {
+    font-size: clamp(20px, 2vw, 26px);
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 8px;
+  }
+
+  .story-step__body {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #c8c8c8;
+  }
+
+  .story-stage {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    border: 1px solid var(--line-dark-strong);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background-color: #0a0a0a;
+  }
+
+  .story-stage__frame {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    transition: opacity 0.45s var(--ease-mech);
+  }
+
+  .story-stage__frame.is-active {
+    opacity: 1;
+  }
+
+  .story-stage__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .story-stage__caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    background: linear-gradient(180deg, transparent, rgba(5, 5, 5, 0.94));
+    color: #ffffff;
+  }
+
+  .story-stage__tel {
+    color: var(--accent-amber);
+  }
+
+  @media (max-width: 960px) {
+    .story-run {
+      padding: 60px 0 68px;
+    }
+
+    .story-run__grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .story-step {
+      opacity: 1;
     }
   }
 </style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const section = document.getElementById('story-run');
+  const stepEls = Array.from(document.querySelectorAll<HTMLElement>('[data-story-step]'));
+  const frameEls = Array.from(document.querySelectorAll<HTMLElement>('[data-story-frame]'));
+
+  const activateStep = (idx: number) => {
+    stepEls.forEach((el, i) => el.classList.toggle('is-active', i === idx));
+    frameEls.forEach((el, i) => el.classList.toggle('is-active', i === idx));
+  };
+
+  // Click/tap interaction always works (including mobile & reduced motion)
+  stepEls.forEach((el, idx) => {
+    el.addEventListener('click', () => activateStep(idx));
+  });
+
+  // Pinned scroll scrub on desktop only when reduced motion is not requested
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 961px) and (prefers-reduced-motion: no-preference)', () => {
+    if (!section || stepEls.length === 0) return;
+
+    ScrollTrigger.create({
+      trigger: section,
+      start: 'top top+=64',
+      end: '+=150%',
+      pin: true,
+      scrub: true,
+      onUpdate: (self) => {
+        const idx = Math.min(stepEls.length - 1, Math.floor(self.progress * stepEls.length));
+        activateStep(idx);
+      },
+    });
+  });
+</script>

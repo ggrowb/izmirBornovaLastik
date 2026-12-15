@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 
 export default defineConfig({
   site: 'https://ggrowb.github.io',
-  base: '/izmirBornovaLastik',
+  base: process.env.ASTRO_BASE || '/izmirBornovaLastik',
   compressHTML: true,
   vite: {
     build: {

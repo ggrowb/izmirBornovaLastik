@@ -12,14 +12,14 @@ const { transparent = false } = Astro.props;
 <header
   id="site-header"
   class:list={['site-header', { 'site-header--transparent': transparent }]}
-  data-transparent={transparent ? 'true' : 'false'}
 >
+  <div class="site-header__progress" aria-hidden="true"></div>
   <div class="site-header__inner container">
     <a href={withBase('/')} class="site-header__logo" aria-label={BUSINESS.name}>
       <span class="site-header__mark" aria-hidden="true">
-        <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
-          <circle cx="18" cy="18" r="15.5" stroke="currentColor" stroke-width="2.5" />
-          <circle cx="18" cy="18" r="7" stroke="currentColor" stroke-width="2" />
+        <svg viewBox="0 0 36 36" width="30" height="30" fill="none">
+          <circle cx="18" cy="18" r="15.5" stroke="currentColor" stroke-width="2.4" />
+          <circle cx="18" cy="18" r="7" stroke="#FF8A00" stroke-width="2" />
           <circle cx="18" cy="18" r="2.2" fill="currentColor" />
           <line x1="18" y1="2.5" x2="18" y2="11" stroke="currentColor" stroke-width="2" />
           <line x1="18" y1="25" x2="18" y2="33.5" stroke="currentColor" stroke-width="2" />
@@ -32,13 +32,36 @@ const { transparent = false } = Astro.props;
         <span class="site-header__sub">7/24 YOL YARDIM • BORNOVA</span>
       </span>
     </a>
+
+    <!-- Persistent Emergency Actions: Phone 0530 025 67 37 + WhatsApp always visible & tappable from frame 1 and while scrolling -->
+    <div class="site-header__actions">
+      <a
+        href={BUSINESS.phoneHref}
+        class="hdr-btn hdr-btn--phone"
+        aria-label={`Hemen Ara: ${BUSINESS.phoneDisplay}`}
+      >
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span class="hdr-btn__num">{BUSINESS.phoneDisplay}</span>
+      </a>
+      <a
+        href={BUSINESS.whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hdr-btn hdr-btn--wa"
+        aria-label="WhatsApp ile 7/24 iletişim"
+      >
+        <svg viewBox="0 0 32 32" width="17" height="17" fill="currentColor" aria-hidden="true">
+          <path d="M16.01 3.2C8.94 3.2 3.2 8.94 3.2 16.01c0 2.26.59 4.46 1.71 6.41L3.1 29l6.75-1.77a12.76 12.76 0 0 0 6.16 1.58h.01c7.06 0 12.8-5.74 12.8-12.8 0-3.42-1.33-6.64-3.75-9.06A12.73 12.73 0 0 0 16.01 3.2zm0 23.44h-.01a10.6 10.6 0 0 1-5.41-1.48l-.39-.23-4.01 1.05 1.07-3.9-.25-.4a10.58 10.58 0 0 1-1.62-5.67c0-5.86 4.77-10.63 10.63-10.63 2.84 0 5.51 1.11 7.52 3.12a10.56 10.56 0 0 1 3.11 7.51c0 5.86-4.77 10.63-10.64 10.63zm5.83-7.96c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.14 3.09 1.3 3.3.16.21 2.25 3.43 5.45 4.81.76.33 1.35.53 1.82.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.52.27-.74.27-1.38.19-1.52-.08-.13-.29-.21-.61-.37z" />
+        </svg>
+        <span class="hdr-btn__wa-label">WHATSAPP</span>
+      </a>
+    </div>
   </div>
 </header>
 
 <style>
-  /* Mirrors 724mobillastikhizmeti.com.tr header layout:
-     90px desktop -> 70px stuck, logo left on desktop, centered on mobile.
-     Uses CSS Scroll-Driven Animations with JS fallback. */
   .site-header {
     position: fixed;
     top: 0;
@@ -46,40 +69,61 @@ const { transparent = false } = Astro.props;
     right: 0;
     z-index: 1000;
     height: var(--header-height);
-    background-color: var(--color-bg-dark);
-    color: var(--color-text-inverse);
-    border-bottom: 1px solid var(--color-border-dark);
+    background-color: rgba(5, 5, 5, 0.94);
+    color: var(--ink-light);
+    border-bottom: 1px solid var(--line-dark);
     transition:
-      height var(--transition-fast),
-      background-color var(--transition-fast),
-      border-color var(--transition-fast);
+      height var(--t-quick) var(--ease-mech),
+      background-color var(--t-quick) var(--ease-mech);
   }
 
   .site-header--transparent {
-    background-color: rgba(0, 0, 0, 0.25);
-    border-bottom-color: rgba(255, 255, 255, 0.12);
+    background-color: rgba(5, 5, 5, 0.52);
   }
 
   .site-header.is-stuck {
     height: var(--header-height-stuck);
-    background-color: rgba(0, 0, 0, 0.96);
-    backdrop-filter: blur(8px);
-    border-bottom-color: rgba(255, 255, 255, 0.14);
+    background-color: rgba(5, 5, 5, 0.96);
+    border-bottom-color: var(--line-dark-strong);
   }
 
-  @keyframes header-shrink {
+  /* CSS Scroll-Driven top progress hairline */
+  .site-header__progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background-color: var(--accent-amber);
+    transform-origin: left center;
+    transform: scaleX(0);
+    pointer-events: none;
+  }
+
+  @keyframes progress-grow {
     to {
-      height: var(--header-height-stuck);
-      background-color: rgba(0, 0, 0, 0.96);
-      border-bottom-color: rgba(255, 255, 255, 0.16);
+      transform: scaleX(1);
     }
   }
 
-  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  @keyframes header-compact {
+    to {
+      height: var(--header-height-stuck);
+      background-color: rgba(5, 5, 5, 0.96);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
     @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+      .site-header__progress {
+        animation: progress-grow linear both;
+        animation-timeline: scroll(block root);
+        animation-range: 0% 100%;
+      }
+
       .site-header {
         transition: none;
-        animation: header-shrink auto linear both;
+        animation: header-compact linear both;
         animation-timeline: scroll(block root);
         animation-range: 0px 90px;
       }
@@ -90,25 +134,20 @@ const { transparent = false } = Astro.props;
     height: 100%;
     display: flex;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: space-between;
+    gap: 12px;
   }
 
   .site-header__logo {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
-    color: var(--color-text-inverse);
-    transition: opacity var(--transition-fast);
-  }
-
-  .site-header__logo:hover {
-    opacity: 0.82;
+    gap: 10px;
+    min-width: 0;
+    color: var(--ink-light);
   }
 
   .site-header__mark {
     display: inline-flex;
-    align-items: center;
-    justify-content: center;
     flex-shrink: 0;
   }
 
@@ -119,37 +158,99 @@ const { transparent = false } = Astro.props;
   }
 
   .site-header__title {
-    font-family: var(--font-heading);
-    font-size: 18px;
-    font-weight: 800;
-    letter-spacing: 1.6px;
-    line-height: 1;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    line-height: 0.95;
     text-transform: uppercase;
   }
 
   .site-header__sub {
-    font-family: var(--font-heading);
+    font-family: var(--font-mono);
     font-size: 9.5px;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-    line-height: 1;
-    color: var(--color-text-inverse-muted);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--ink-light-muted);
     text-transform: uppercase;
   }
 
-  /* Mobile: 70px height, logo centered (exact 724mobillastikhizmeti behavior) */
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .hdr-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition:
+      background-color var(--t-quick) var(--ease-mech),
+      color var(--t-quick) var(--ease-mech);
+  }
+
+  .hdr-btn--phone {
+    background-color: var(--accent-amber);
+    color: #050505;
+  }
+
+  .hdr-btn--phone:hover {
+    background-color: #ffffff;
+    color: #050505;
+  }
+
+  .hdr-btn--wa {
+    background-color: var(--accent-whatsapp);
+    color: #ffffff;
+  }
+
+  .hdr-btn--wa:hover {
+    background-color: #ffffff;
+    color: #050505;
+  }
+
   @media (max-width: 767px) {
     .site-header {
-      height: var(--header-height-stuck);
-      background-color: rgba(0, 0, 0, 0.94);
+      height: 64px;
+      background-color: rgba(5, 5, 5, 0.96);
     }
 
-    .site-header__inner {
-      justify-content: center;
+    .site-header__sub {
+      display: none;
     }
 
     .site-header__title {
-      font-size: 16px;
+      font-size: 17px;
+    }
+
+    .site-header__mark svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .hdr-btn {
+      padding: 0 10px;
+      font-size: 11px;
+    }
+
+    .hdr-btn__wa-label {
+      display: none;
+    }
+
+    .hdr-btn--wa {
+      width: 44px;
+      padding: 0;
     }
   }
 </style>
@@ -160,7 +261,6 @@ const { transparent = false } = Astro.props;
     typeof CSS !== 'undefined' &&
     CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)');
 
-  // Fallback for browsers without native CSS scroll-driven animations (or reduced motion)
   if (
     header &&
     (!supportsScrollTimeline || window.matchMedia('(prefers-reduced-motion: reduce)').matches)

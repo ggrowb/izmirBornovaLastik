@@ -1,0 +1,102 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import FloatingActions from '../components/FloatingActions.astro';
+import { BUSINESS } from '../data/business';
+import { withBase } from '../utils/paths';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  transparentHeader?: boolean;
+}
+
+const {
+  title = `${BUSINESS.name} — 7/24 Mobil Lastik Yol Yardım | Bornova, İzmir`,
+  description = BUSINESS.aboutShort,
+  transparentHeader = false,
+} = Astro.props;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TireShop',
+  name: BUSINESS.name,
+  description: `${BUSINESS.aboutShort} ${BUSINESS.aboutExtended}`,
+  telephone: '+905300256737',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Kazımdirik, Üniversite Cd No:35100',
+    addressLocality: 'Bornova',
+    addressRegion: 'İzmir',
+    postalCode: '35030',
+    addressCountry: 'TR',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: BUSINESS.coordinates.lat,
+    longitude: BUSINESS.coordinates.lng,
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: [
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+        'Sunday',
+      ],
+      opens: '00:00',
+      closes: '23:59',
+    },
+  ],
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '5.0',
+    reviewCount: BUSINESS.reviewCount,
+  },
+  areaServed: {
+    '@type': 'City',
+    name: 'İzmir',
+  },
+};
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(withBase('/images/og-canva-banner.jpg'), Astro.site).toString()} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(withBase('/images/og-canva-banner.jpg'), Astro.site).toString()} />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Roboto:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body id="top">
+    <Header transparent={transparentHeader} />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <FloatingActions />
+  </body>
+</html>

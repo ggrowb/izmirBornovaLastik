@@ -1,0 +1,229 @@
+---
+import { BUSINESS, SERVICES } from '../data/business';
+import { withBase } from '../utils/paths';
+---
+
+<!-- Canva-inspired high-contrast architectural info strip (KONUM | TELEFON) -->
+<section class="info-bar" aria-label="Konum ve Acil Telefon">
+  <div class="container info-bar__grid">
+    <div class="info-bar__item">
+      <span class="info-bar__label">KONUM</span>
+      <p class="info-bar__value">Bornova / İzmir — Tüm İlçelere 7/24</p>
+    </div>
+    <div class="info-bar__divider" aria-hidden="true"></div>
+    <div class="info-bar__item">
+      <span class="info-bar__label">ACİL TELEFON</span>
+      <a href={BUSINESS.phoneHref} class="info-bar__value info-bar__value--link">
+        {BUSINESS.phoneDisplay}
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Section A: 5-Item Service Quick-Link Icon Strip (exact 724mobillastikhizmeti 5-column layout,
+     styled in Evanlite monochrome flat card aesthetic) -->
+<section class="quick-strip" aria-label="Hızlı Hizmet Erişimi">
+  <div class="container">
+    <div class="quick-strip__grid">
+      {
+        SERVICES.map((service) => (
+          <a href={withBase(`/hizmetler/${service.slug}`)} class="quick-card">
+            <div class="quick-card__icon" aria-hidden="true">
+              {service.icon === 'roadside' && (
+                <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="24" cy="24" r="18" />
+                  <circle cx="24" cy="24" r="7" />
+                  <circle cx="24" cy="24" r="2" fill="currentColor" />
+                  <line x1="24" y1="6" x2="24" y2="17" />
+                  <line x1="24" y1="31" x2="24" y2="42" />
+                  <line x1="6" y1="24" x2="17" y2="24" />
+                  <line x1="31" y1="24" x2="42" y2="24" />
+                </svg>
+              )}
+              {service.icon === 'change' && (
+                <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M36 16A14 14 0 0 0 12.2 14" />
+                  <polyline points="12 8 12 15 19 15" />
+                  <path d="M12 32A14 14 0 0 0 35.8 34" />
+                  <polyline points="36 40 36 33 29 33" />
+                  <circle cx="24" cy="24" r="5" />
+                </svg>
+              )}
+              {service.icon === 'repair' && (
+                <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M30.5 10.5a8.5 8.5 0 0 0-9.9 11.4L10 32.5 15.5 38l10.6-10.6a8.5 8.5 0 0 0 11.4-9.9l-5 5-4.5-4.5 5-5z" />
+                </svg>
+              )}
+              {service.icon === 'mount' && (
+                <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="8" y="34" width="32" height="4" />
+                  <path d="M14 34L24 14l10 20" />
+                  <line x1="18" y1="26" x2="30" y2="26" />
+                  <circle cx="24" cy="12" r="3" />
+                </svg>
+              )}
+              {service.icon === 'truck' && (
+                <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="6" y="13" width="23" height="17" />
+                  <path d="M29 19h8l5 6v5H29V19z" />
+                  <circle cx="15" cy="34" r="4" />
+                  <circle cx="35" cy="34" r="4" />
+                </svg>
+              )}
+            </div>
+            <h3 class="quick-card__title">{service.shortTitle}</h3>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .info-bar {
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-border-light);
+    padding: 26px 0;
+  }
+
+  .info-bar__grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .info-bar__divider {
+    width: 1px;
+    height: 44px;
+    background-color: var(--color-border-hr);
+  }
+
+  .info-bar__label {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--color-accent-sage);
+    margin-bottom: 4px;
+  }
+
+  .info-bar__value {
+    font-family: var(--font-heading);
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--color-text);
+  }
+
+  .info-bar__value--link:hover {
+    color: var(--color-accent-sage);
+  }
+
+  @media (max-width: 767px) {
+    .info-bar__grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .info-bar__divider {
+      width: 100%;
+      height: 1px;
+    }
+  }
+
+  .quick-strip {
+    background-color: var(--color-bg);
+    padding: 56px 0 64px;
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  .quick-strip__grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .quick-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+    padding: 32px 18px 28px;
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    transition:
+      background-color var(--transition-fast),
+      border-color var(--transition-fast),
+      color var(--transition-fast);
+  }
+
+  .quick-card__icon {
+    width: 76px;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-inverse);
+    border-radius: var(--radius-sm);
+    transition:
+      background-color var(--transition-fast),
+      color var(--transition-fast);
+  }
+
+  .quick-card__title {
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: var(--color-text);
+    transition: color var(--transition-fast);
+  }
+
+  .quick-card:hover {
+    background-color: var(--color-bg-dark);
+    border-color: var(--color-bg-dark);
+  }
+
+  .quick-card:hover .quick-card__icon {
+    background-color: var(--color-accent-sage);
+    color: var(--color-text-inverse);
+  }
+
+  .quick-card:hover .quick-card__title {
+    color: var(--color-text-inverse);
+  }
+
+  @media (max-width: 1024px) {
+    .quick-strip__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* Mobile: exact 2-column grid matching 724mobillastikhizmeti.com.tr */
+  @media (max-width: 640px) {
+    .quick-strip {
+      padding: 40px 0 48px;
+    }
+
+    .quick-strip__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .quick-card:last-child {
+      grid-column: 1 / -1;
+    }
+
+    .quick-card {
+      padding: 24px 14px;
+    }
+  }
+</style>

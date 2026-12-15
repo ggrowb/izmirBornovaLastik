@@ -1,0 +1,174 @@
+---
+import { BUSINESS } from '../data/business';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  transparent?: boolean;
+}
+
+const { transparent = false } = Astro.props;
+---
+
+<header
+  id="site-header"
+  class:list={['site-header', { 'site-header--transparent': transparent }]}
+  data-transparent={transparent ? 'true' : 'false'}
+>
+  <div class="site-header__inner container">
+    <a href={withBase('/')} class="site-header__logo" aria-label={BUSINESS.name}>
+      <span class="site-header__mark" aria-hidden="true">
+        <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+          <circle cx="18" cy="18" r="15.5" stroke="currentColor" stroke-width="2.5" />
+          <circle cx="18" cy="18" r="7" stroke="currentColor" stroke-width="2" />
+          <circle cx="18" cy="18" r="2.2" fill="currentColor" />
+          <line x1="18" y1="2.5" x2="18" y2="11" stroke="currentColor" stroke-width="2" />
+          <line x1="18" y1="25" x2="18" y2="33.5" stroke="currentColor" stroke-width="2" />
+          <line x1="2.5" y1="18" x2="11" y2="18" stroke="currentColor" stroke-width="2" />
+          <line x1="25" y1="18" x2="33.5" y2="18" stroke="currentColor" stroke-width="2" />
+        </svg>
+      </span>
+      <span class="site-header__brand">
+        <span class="site-header__title">{BUSINESS.wordmark}</span>
+        <span class="site-header__sub">7/24 YOL YARDIM • BORNOVA</span>
+      </span>
+    </a>
+  </div>
+</header>
+
+<style>
+  /* Mirrors 724mobillastikhizmeti.com.tr header layout:
+     90px desktop -> 70px stuck, logo left on desktop, centered on mobile.
+     Uses CSS Scroll-Driven Animations with JS fallback. */
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    height: var(--header-height);
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-inverse);
+    border-bottom: 1px solid var(--color-border-dark);
+    transition:
+      height var(--transition-fast),
+      background-color var(--transition-fast),
+      border-color var(--transition-fast);
+  }
+
+  .site-header--transparent {
+    background-color: rgba(0, 0, 0, 0.25);
+    border-bottom-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .site-header.is-stuck {
+    height: var(--header-height-stuck);
+    background-color: rgba(0, 0, 0, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom-color: rgba(255, 255, 255, 0.14);
+  }
+
+  @keyframes header-shrink {
+    to {
+      height: var(--header-height-stuck);
+      background-color: rgba(0, 0, 0, 0.96);
+      border-bottom-color: rgba(255, 255, 255, 0.16);
+    }
+  }
+
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+      .site-header {
+        transition: none;
+        animation: header-shrink auto linear both;
+        animation-timeline: scroll(block root);
+        animation-range: 0px 90px;
+      }
+    }
+  }
+
+  .site-header__inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .site-header__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--color-text-inverse);
+    transition: opacity var(--transition-fast);
+  }
+
+  .site-header__logo:hover {
+    opacity: 0.82;
+  }
+
+  .site-header__mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .site-header__brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .site-header__title {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .site-header__sub {
+    font-family: var(--font-heading);
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    line-height: 1;
+    color: var(--color-text-inverse-muted);
+    text-transform: uppercase;
+  }
+
+  /* Mobile: 70px height, logo centered (exact 724mobillastikhizmeti behavior) */
+  @media (max-width: 767px) {
+    .site-header {
+      height: var(--header-height-stuck);
+      background-color: rgba(0, 0, 0, 0.94);
+    }
+
+    .site-header__inner {
+      justify-content: center;
+    }
+
+    .site-header__title {
+      font-size: 16px;
+    }
+  }
+</style>
+
+<script>
+  const header = document.getElementById('site-header');
+  const supportsScrollTimeline =
+    typeof CSS !== 'undefined' &&
+    CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)');
+
+  // Fallback for browsers without native CSS scroll-driven animations (or reduced motion)
+  if (
+    header &&
+    (!supportsScrollTimeline || window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  ) {
+    const updateHeader = () => {
+      header.classList.toggle('is-stuck', window.scrollY > 40);
+    };
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+  }
+</script>

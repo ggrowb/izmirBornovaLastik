@@ -1,0 +1,276 @@
+---
+import { BUSINESS } from '../data/business';
+import { withBase } from '../utils/paths';
+---
+
+<div class="pre-footer-spacer" aria-hidden="true"></div>
+
+<footer id="footer" class="site-footer">
+  <div class="site-footer__main">
+    <div class="container">
+      <div class="site-footer__grid">
+        <!-- Column 1: HAKKIMIZDA (exact 724mobillastikhizmeti 3-column footer structure) -->
+        <div class="site-footer__col">
+          <h3 class="site-footer__heading">HAKKIMIZDA</h3>
+          <div class="site-footer__divider" aria-hidden="true"></div>
+          <p class="site-footer__text">{BUSINESS.aboutShort}</p>
+          <p class="site-footer__text">{BUSINESS.aboutExtended}</p>
+        </div>
+
+        <!-- Column 2: MENÜ -->
+        <div class="site-footer__col">
+          <h3 class="site-footer__heading">MENÜ</h3>
+          <div class="site-footer__divider" aria-hidden="true"></div>
+          <ul class="site-footer__menu">
+            <li><a href={withBase('/')}>Ana Sayfa</a></li>
+            <li><a href={withBase('/#hizmetlerimiz')}>Hizmetlerimiz</a></li>
+            <li><a href={withBase('/hakkimizda')}>Hakkımızda</a></li>
+            <li><a href={withBase('/iletisim')}>İletişim</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: İLETİŞİM -->
+        <div class="site-footer__col">
+          <h3 class="site-footer__heading">İLETİŞİM</h3>
+          <div class="site-footer__divider" aria-hidden="true"></div>
+          <ul class="site-footer__contact">
+            <li>
+              <span class="site-footer__label">Telefon</span>
+              <a href={BUSINESS.phoneHref} class="site-footer__phone">{BUSINESS.phoneDisplay}</a>
+            </li>
+            <li>
+              <span class="site-footer__label">Adres</span>
+              <a
+                href={BUSINESS.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="site-footer__link"
+              >
+                {BUSINESS.address}
+              </a>
+            </li>
+            <li>
+              <span class="site-footer__label">Çalışma Saatleri</span>
+              <span>{BUSINESS.hours}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Evanlite Signature Oversized Full-Width Footer Wordmark -->
+  <div class="site-footer__wordmark-wrap" aria-hidden="true">
+    <div class="container">
+      <div class="site-footer__wordmark">{BUSINESS.wordmark}</div>
+    </div>
+  </div>
+
+  <!-- Bottom Copyright Bar -->
+  <div class="site-footer__bottom">
+    <div class="container site-footer__bottom-inner">
+      <p class="site-footer__copy">
+        2026 © Tüm Hakları Saklıdır, {BUSINESS.name} — Bornova / İzmir
+      </p>
+      <p class="site-footer__rating">
+        <span class="site-footer__stars" aria-hidden="true">★★★★★</span>
+        <span>{BUSINESS.rating} Google Puanı</span>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  /* Mirrors 724mobillastikhizmeti pre-footer breathing space, styled cleanly */
+  .pre-footer-spacer {
+    height: 72px;
+    background-color: var(--color-bg);
+  }
+
+  @media (max-width: 767px) {
+    .pre-footer-spacer {
+      height: 40px;
+    }
+  }
+
+  /* Pure black Evanlite footer */
+  .site-footer {
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-inverse);
+    border-top: 1px solid var(--color-border-dark);
+  }
+
+  .site-footer__main {
+    padding: 72px 0 56px;
+  }
+
+  .site-footer__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px;
+  }
+
+  @media (max-width: 900px) {
+    .site-footer__grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .site-footer__main {
+      padding: 56px 0 40px;
+    }
+  }
+
+  .site-footer__heading {
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    color: var(--color-text-inverse);
+    text-transform: uppercase;
+  }
+
+  .site-footer__divider {
+    width: 32px;
+    height: 2px;
+    background-color: var(--color-accent-sage);
+    margin: 14px 0 22px;
+  }
+
+  .site-footer__text {
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--color-text-inverse-muted);
+    margin-bottom: 14px;
+  }
+
+  .site-footer__text:last-child {
+    margin-bottom: 0;
+  }
+
+  .site-footer__menu li {
+    border-bottom: 1px solid var(--color-border-dark);
+  }
+
+  .site-footer__menu li:last-child {
+    border-bottom: none;
+  }
+
+  .site-footer__menu a {
+    display: block;
+    padding: 11px 0;
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--color-text-inverse);
+    transition:
+      color var(--transition-fast),
+      padding-left var(--transition-fast);
+  }
+
+  .site-footer__menu a:hover {
+    color: var(--color-accent-sage);
+    padding-left: 6px;
+  }
+
+  .site-footer__contact {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-size: 14.5px;
+    color: var(--color-text-inverse-muted);
+  }
+
+  .site-footer__contact li {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .site-footer__label {
+    font-family: var(--font-heading);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--color-text-inverse);
+  }
+
+  .site-footer__phone {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    color: var(--color-text-inverse);
+    transition: color var(--transition-fast);
+  }
+
+  .site-footer__phone:hover,
+  .site-footer__link:hover {
+    color: var(--color-accent-sage);
+  }
+
+  /* Oversized Evanlite wordmark */
+  .site-footer__wordmark-wrap {
+    border-top: 1px solid var(--color-border-dark);
+    padding: 28px 0 18px;
+    overflow: hidden;
+  }
+
+  .site-footer__wordmark {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: clamp(38px, 9.6vw, 136px);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    color: var(--color-text-inverse);
+    text-transform: uppercase;
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  /* Copyright bar */
+  .site-footer__bottom {
+    border-top: 1px solid var(--color-border-dark);
+    padding: 22px 0 34px;
+  }
+
+  .site-footer__bottom-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-inline: 84px;
+  }
+
+  @media (max-width: 767px) {
+    .site-footer__bottom-inner {
+      padding-inline: var(--container-pad);
+    }
+  }
+
+  .site-footer__copy {
+    font-size: 13px;
+    color: var(--color-text-inverse-muted);
+  }
+
+  .site-footer__rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-heading);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--color-text-inverse);
+  }
+
+  .site-footer__stars {
+    color: var(--color-accent-sage);
+    letter-spacing: 2px;
+  }
+</style>

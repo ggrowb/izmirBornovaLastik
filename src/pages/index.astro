@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroCarousel from '../components/HeroCarousel.astro';
+import QuickServicesStrip from '../components/QuickServicesStrip.astro';
+import ServicesShowcase from '../components/ServicesShowcase.astro';
+import ParallaxCtaBanner from '../components/ParallaxCtaBanner.astro';
+---
+
+<BaseLayout transparentHeader={true}>
+  <HeroCarousel />
+  <QuickServicesStrip />
+  <ServicesShowcase />
+  <ParallaxCtaBanner />
+</BaseLayout>
